@@ -214,7 +214,9 @@ function make_shooting(flow)
     return shoot, shoot!, jshoot!
 end
 
-shoot, shoot!, jshoot! = make_shooting(fr)
+# tf is the variable of the problem: it is passed to the flow by keyword
+flow_r(t0, x0, p0, tf) = fr(t0, x0, p0, tf; variable=tf)
+shoot, shoot!, jshoot! = make_shooting(flow_r)
 
 p0 = p0 / norm(p0)      # Normalisation |p0| = 1 for free final time
 ξ = [tf_direct; p0]     # Initial guess from the direct solution
@@ -235,14 +237,14 @@ before with the control eliminated.
 Tmax = 0.7                                  # Maximum thrust (Newtons)
 T = newton_to_internal(Tmax)
 
-hr = OptimalControl.Hamiltonian((t, x, p) -> begin  # Regular maximised Hamiltonian
+hr = Hamiltonian((t, x, p) -> begin  # Regular maximised Hamiltonian
     H0 = p' * F0(x)
     H1 = p' * F1(x)
     H2 = p' * F2(x)
     H3 = p' * F3(x)
     mass = mass0 - β * T * t
     return H0 + T / mass * sqrt(H1^2 + H2^2 + H3^2)
-end; autonomous=false)
+end; is_autonomous=false)
 fh = Flow(hr)
 
 shoot, shoot!, jshoot! = make_shooting(fh)
@@ -286,8 +288,9 @@ grows.
 
 ```@example main
 # Sample the trajectory uniformly in time
+# (the solution of a Hamiltonian flow evaluates to the pair (x, p))
 ts   = range(0, tf, length=3000)
-traj = [position(ode_sol(t)[1:6]...) for t in ts]
+traj = [position(first(ode_sol(t))...) for t in ts]
 pts  = Mk.Point3f[Mk.Point3f(q...) for q in traj]
 
 # Initial and final orbits (osculating ellipses)
@@ -342,59 +345,39 @@ nothing # hide
 ```@setup main
 using Pkg
 using InteractiveUtils
-using Markdown
-
-# Download links for the benchmark environment
-function _downloads_toml(DIR)
-    link_manifest = joinpath("assets", DIR, "Manifest.toml")
-    link_project = joinpath("assets", DIR, "Project.toml")
-    return Markdown.parse("""
-    You can download the exact environment used to build this documentation:
-    - 📦 [Project.toml]($link_project) - Package dependencies
-    - 📋 [Manifest.toml]($link_manifest) - Complete dependency tree with versions
-    """)
-end
 ```
 
 ```@example main
-_downloads_toml(".") # hide
+using Markdown # hide
+Markdown.parse(join([ # hide
+    "| Download | Contents |", # hide
+    "| :--- | :--- |", # hide
+    "| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |", # hide
+    "| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |", # hide
+], "\n")) # hide
 ```
 
-```@raw html
-<details style="margin-bottom: 0.5em; margin-top: 1em;"><summary>ℹ️ Version info</summary>
-```
+::: details Environment used to build this documentation
+
+**Julia version and operating system**
 
 ```@example main
 versioninfo() # hide
 ```
 
-```@raw html
-</details>
-```
-
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📦 Package status</summary>
-```
+**Direct dependencies**
 
 ```@example main
 Pkg.status() # hide
 ```
 
-```@raw html
-</details>
-```
-
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📚 Complete manifest</summary>
-```
+**Full dependency tree**
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide
 ```
 
-```@raw html
-</details>
-```
+:::
 
 ## References
 
