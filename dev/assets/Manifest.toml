@@ -1436,7 +1436,7 @@ version = "1.12.0"
 [[deps.Kepler]]
 path = "/home/runner/work/Kepler.jl/Kepler.jl"
 uuid = "459d104a-0eb7-491b-905e-d1a4d4db1876"
-version = "0.3.0"
+version = "0.4.0"
 
 [[deps.KernelAbstractions]]
 deps = ["Adapt", "Atomix", "InteractiveUtils", "MacroTools", "PrecompileTools", "Requires", "StaticArrays", "UUIDs"]
