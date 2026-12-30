@@ -1471,7 +1471,7 @@ version = "1.12.0"
 [[deps.Kepler]]
 path = "/home/runner/work/Kepler.jl/Kepler.jl"
 uuid = "459d104a-0eb7-491b-905e-d1a4d4db1876"
-version = "0.4.0"
+version = "0.4.1"
 
 [[deps.KernelAbstractions]]
 deps = ["Adapt", "Atomix", "GPUCompiler", "GPUToolbox", "KernelInterface", "LLVM", "MacroTools", "PrecompileTools", "Printf", "Random", "Random123", "RandomNumbers", "SPIRVIntrinsics", "SPIRV_LLVM_Backend_jll", "SPIRV_Tools_jll", "StaticArraysCore", "ThreadTeams", "UnsafeAtomics", "pocl_standalone_jll"]
