@@ -23,9 +23,9 @@ export default defineConfig({
   description: 'REPLACE_ME_DOCUMENTER_VITEPRESS',
   lastUpdated: true,
   cleanUrls: true,
-  // The Project.toml and Manifest.toml of the home page are copied to public/ by make.jl;
+  // The Project.toml, Manifest.toml and rectilinear.jl linked from the pages are copied to public/ by make.jl;
   // VitePress only knows pages and cannot see them.
-  ignoreDeadLinks: [/\.toml$/],
+  ignoreDeadLinks: [/\.(toml|jl)$/],
   outDir: 'REPLACE_ME_DOCUMENTER_VITEPRESS', // This is required for MarkdownVitepress to work correctly...
   head: [
     ['link', { rel: 'stylesheet', href: 'https://control-toolbox.org/assets/css/vitepress-documentation.css' }],

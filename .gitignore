@@ -23,6 +23,8 @@ docs/node_modules/
 docs/package-lock.json
 # docs/src/public/ is populated by docs/make.jl for VitePress
 docs/src/public/
+# extracted from docs/src/rectilinear.md by docs/make.jl
+docs/src/assets/rectilinear.jl
 
 # --------------------
 # Julia Environment Files
