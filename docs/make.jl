@@ -21,7 +21,7 @@ Base.showable(::MIME"image/png", ::CairoMakie.Makie.Figure) = false
 
 # The router of VitePress takes a link to a file of unknown extension for a page, and shows
 # its 404 page on a click: declare the extension of the files served from `src/public/`.
-ENV["VITE_EXTRA_EXTENSIONS"] = "toml"
+ENV["VITE_EXTRA_EXTENSIONS"] = "toml,jl"
 
 # For reproducibility: VitePress drops a `.toml` linked from a page, so the files are served
 # from `src/public/` (copied verbatim to the site root); the copy in `src/assets/` is there
@@ -31,6 +31,15 @@ mkpath(joinpath(PUBLIC, "assets"))
 for f in ("Manifest.toml", "Project.toml")
     cp(joinpath(@__DIR__, f), joinpath(@__DIR__, "src", "assets", f); force=true)
     cp(joinpath(@__DIR__, f), joinpath(PUBLIC, "assets", f); force=true)
+end
+# The code of the page on rectilinear orbits, as a script to download: extracted from the
+# page, which is the only source.
+let page = read(joinpath(@__DIR__, "src", "rectilinear.md"), String)
+    blocks = [m[1] for m in eachmatch(r"^```@example rectilinear\n(.*?)^```$"ms, page)]
+    lines = filter(!endswith("# hide"), split(join(blocks, "\n"), "\n"))
+    for dir in (joinpath(@__DIR__, "src", "assets"), joinpath(PUBLIC, "assets"))
+        write(joinpath(dir, "rectilinear.jl"), join(lines, "\n"))
+    end
 end
 # Since `src/public/` exists, DocumenterVitepress does not copy the logo itself.
 cp(joinpath(@__DIR__, "src", "assets", "logo.svg"), joinpath(PUBLIC, "logo.svg"); force=true)
@@ -59,7 +68,7 @@ makedocs(;
         sidebar_drawer=true,
         deploy_decision=deploy_decision,
     ),
-    pages=["Orbit transfer" => "index.md"],
+    pages=["Orbit transfer" => "index.md", "Rectilinear orbits" => "rectilinear.md"],
     checkdocs=:none,
 )
 
