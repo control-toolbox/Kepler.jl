@@ -1471,7 +1471,7 @@ version = "1.12.0"
 [[deps.Kepler]]
 path = "/home/runner/work/Kepler.jl/Kepler.jl"
 uuid = "459d104a-0eb7-491b-905e-d1a4d4db1876"
-version = "0.4.1"
+version = "0.4.2"
 
 [[deps.KernelAbstractions]]
 deps = ["Adapt", "Atomix", "GPUCompiler", "GPUToolbox", "KernelInterface", "LLVM", "MacroTools", "PrecompileTools", "Printf", "Random", "Random123", "RandomNumbers", "SPIRVIntrinsics", "SPIRV_LLVM_Backend_jll", "SPIRV_Tools_jll", "StaticArraysCore", "ThreadTeams", "UnsafeAtomics", "pocl_standalone_jll"]
@@ -1562,9 +1562,9 @@ version = "0.0.62+0"
 
 [[deps.LLVMGPU_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "e4c6ed18b697dee2535ff4c24c0bcf55fa746ee9"
+git-tree-sha1 = "98f2f93a7f0e1fb87d9aafd93f499a2eb3587922"
 uuid = "a5c41ef1-0fc2-5e62-838b-0d6f5f7d5115"
-version = "1.6.1+0"
+version = "1.6.3+0"
 
 [[deps.LLVMOpenMP_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -2739,9 +2739,9 @@ weakdeps = ["GPUCompiler", "SIMD", "SpecialFunctions"]
 
 [[deps.SPIRV_LLVM_Backend_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "87c2c59d13d75756e32f6027854b47eb0767e2eb"
+git-tree-sha1 = "427642d4e82dfdea0cb96cf0a280c0a7ff86a6bd"
 uuid = "4376b9bf-cff8-51b6-bb48-39421dff0d0c"
-version = "23.1.4+7"
+version = "23.1.4+8"
 
 [[deps.SPIRV_Tools_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
