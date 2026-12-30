@@ -1,6 +1,6 @@
 # [Rectilinear orbits: an extra turn](@id rectilinear)
 
-A spacecraft moves on a half-line, attracted by a fixed centre and controlled by a bounded thrust. It has to change its energy in minimum time, and its trajectories go through collisions with the centre. This page computes, by indirect shooting with [OptimalControl.jl](https://control-toolbox.org/OptimalControl.jl) [^1], two extremals of this problem that join the same two levels of energy but differ by one turn. Both are strict local minimisers with respect to their switching times, although one of them is about 45% slower than the other.
+A spacecraft moves on a half-line, attracted by a fixed centre and controlled by a bounded thrust. It has to change its energy in minimum time, and its trajectories go through collisions with the centre. This page computes, by indirect shooting with [OptimalControl.jl](https://control-toolbox.org/OptimalControl.jl) [^1], two extremals of this problem that join the same two levels of energy, one of which goes through one more collision, hence makes an extra turn between its first and its last collisions. Both are strict local minimisers with respect to their switching times, although one of them is about 45% slower than the other.
 
 The example comes from [^2], where the proofs of the general statements quoted below can be found. The page can be read without the paper. Its code is complete, and can be [downloaded as a single script](@ref rectilinear-code).
 
@@ -262,7 +262,7 @@ draw("extra-turn.svg")
 
 *Two normal extremals from ``h_0 = -3.5`` to ``h_f = -2.4``, drawn on the cylinder of negative energies, in the coordinates ``(r,w,h)``. The vertical line is the collision line, and the dashed circles are the levels ``h_0`` and ``h_f``. Dots mark the switchings, and squares the endpoints. Blue solid line: three switchings, two of them at collisions, ``t_f \simeq 0.552``. Orange dashed line: five switchings, three of them at collisions, ``t_f \simeq 0.802``; its initial point and its first switching almost coincide.*
 
-Both extremals start with ``u = -1`` while the spacecraft falls towards the centre (``w < 0``), and switch at every collision and once before each apocentre. The second one starts just before a collision, and makes one more passage through the collision line, hence an extra turn around the cylinder, before following the same pattern as the first one.
+Both extremals start with ``u = -1`` while the spacecraft falls towards the centre (``w < 0``), and switch at every collision and once before each apocentre. The second one starts just before a collision, and goes through the collision line three times instead of two: between its first and its last collisions, it makes two turns around the cylinder, and the first extremal only one. The total variations of ``E`` printed above, 2.19 and 1.58 turns, differ by less than one turn because the positions on the initial and final orbits are not the same.
 
 Even along the first extremal, the energy is not monotone. It increases as long as ``u`` and ``w`` have the same sign. As a normal extremal cannot switch at an apocentre, the control changes sign slightly before, and the energy decreases until the apocentre is reached.
 
