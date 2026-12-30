@@ -11,7 +11,7 @@ const h0, hf = -3.5, -2.4
 F0(r, w, h) = [w, 1 + 2h * r, 0]
 F1(r, w, h) = [0, r^2, w]
 I(r, w, h) = 2r^2 * h - w^2 + 2r
-dI(r, w, h) = [4r * h + 2, -2w, 2r^2]   # derivative of I
+∇I(r, w, h) = [4r * h + 2, -2w, 2r^2]   # gradient of I
 
 # Point of the level h with eccentric anomaly E
 orbit(E, h) = [(1 - cos(E)) / (2abs(h)), sin(E) / sqrt(2abs(h)), h]
@@ -53,7 +53,7 @@ end
 function shoot!(s, ξ)
     x0, p0, τ = orbit(ξ[1], h0), ξ[2:4], ξ[5:end]
     x, p, ψs = bang(x0, p0, -1, τ)
-    s[1] = dot(p0, dI(x0...))       # choice of the costate
+    s[1] = dot(p0, ∇I(x0...))       # choice of the costate
     s[2] = dot(p0, F0(x0...))       # transversality at 0
     s[3] = H(x0, p0, -1, τ[end])    # free final time
     s[4:end-2] = ψs                 # switchings
@@ -64,7 +64,7 @@ end
 
 function guess(E0, τ)
     x0 = orbit(E0, h0)
-    p0 = [F0(x0...)'; F1(x0...)'; dI(x0...)'] \ [0, -x0[1], 0]
+    p0 = [F0(x0...)'; F1(x0...)'; ∇I(x0...)'] \ [0, -x0[1], 0]
     return [E0; p0; τ]
 end
 
