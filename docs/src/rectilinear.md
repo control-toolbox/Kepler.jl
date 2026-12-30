@@ -56,7 +56,7 @@ const h0, hf = -3.5, -2.4
 F0(r, w, h) = [w, 1 + 2h * r, 0]
 F1(r, w, h) = [0, r^2, w]
 I(r, w, h) = 2r^2 * h - w^2 + 2r
-dI(r, w, h) = [4r * h + 2, -2w, 2r^2]   # derivative of I
+∇I(r, w, h) = [4r * h + 2, -2w, 2r^2]   # gradient of I
 
 # Point of the level h with eccentric anomaly E
 orbit(E, h) = [(1 - cos(E)) / (2abs(h)), sin(E) / sqrt(2abs(h)), h]
@@ -84,7 +84,7 @@ H(x,p,u) := p\,F_0(x) + u\,p\,F_1(x) - r.
 ```
 The coefficient ``-1`` of the cost ``r`` means that the extremal is *normal*. For this problem, the abnormal extremals, for which this coefficient is zero, are never optimal [^2]. The conditions are the following.
 
-The control maximises ``H``, so that ``u = \operatorname{sgn}\psi`` where the *switching function* ``\psi := p\,F_1(x) = p_w r^2 + p_h w`` does not vanish. Since the final time is free, ``H = 0`` along the extremal. Since the positions on the two orbits are free, the costate vanishes on the directions tangent to these orbits, which are spanned by ``F_0``; hence the transversality conditions ``p\,F_0(x) = 0`` at both ends. Finally, the state belongs to the surface ``N``, and only the restriction of ``p`` to the tangent plane of ``N`` matters: ``p`` is defined up to the addition of a multiple of ``I'(x)``. We fix this freedom by imposing ``p(0)\,\,^tI'(x(0)) = 0``.
+The control maximises ``H``, so that ``u = \operatorname{sgn}\psi`` where the *switching function* ``\psi := p\,F_1(x) = p_w r^2 + p_h w`` does not vanish. Since the final time is free, ``H = 0`` along the extremal. Since the positions on the two orbits are free, the costate vanishes on the directions tangent to these orbits, which are spanned by ``F_0``; hence the transversality conditions ``p\,F_0(x) = 0`` at both ends. Finally, the state belongs to the surface ``N``, and only the restriction of ``p`` to the tangent plane of ``N`` matters: ``p`` is defined up to the addition of a multiple of ``I'(x)``. We fix this freedom by imposing ``p(0)\,\nabla I(x(0)) = 0``, where the gradient ``\nabla I`` is a column vector.
 
 *Switchings at collisions.* At a collision ``F_1 = 0``, so that ``\psi = 0`` for every costate. Moreover ``H = p_w`` there, hence ``p_w = 0``, and the derivative of the switching function is
 ```math
@@ -115,7 +115,7 @@ We look for extremals that start with ``u = -1`` and have ``m`` switchings, at t
 ```
 There are ``m + 5`` of them, and as many equations:
 ```math
-p_0\,\,^tI'(x_0) = 0, \quad p_0\,F_0(x_0) = 0, \quad H(x_0,p_0,-1) = 0, \quad
+p_0\,\nabla I(x_0) = 0, \quad p_0\,F_0(x_0) = 0, \quad H(x_0,p_0,-1) = 0, \quad
 \psi(\tau_i) = 0 \ \ (i = 1, \dots, m), \quad h(\tau_f) = h_f, \quad (p\,F_0(x))(\tau_f) = 0.
 ```
 The switchings at collisions need no special treatment: ``\psi`` vanishes there with a derivative ``p_h`` that is not zero, so that the equation ``\psi(\tau_i) = 0`` also determines them.
@@ -137,7 +137,7 @@ end
 function shoot!(s, ξ)
     x0, p0, τ = orbit(ξ[1], h0), ξ[2:4], ξ[5:end]
     x, p, ψs = bang(x0, p0, -1, τ)
-    s[1] = dot(p0, dI(x0...))       # choice of the costate
+    s[1] = dot(p0, ∇I(x0...))       # choice of the costate
     s[2] = dot(p0, F0(x0...))       # transversality at 0
     s[3] = H(x0, p0, -1, τ[end])    # free final time
     s[4:end-2] = ψs                 # switchings
@@ -153,7 +153,7 @@ The initial guesses are rounded values of solutions computed beforehand, with ``
 ```@example rectilinear
 function guess(E0, τ)
     x0 = orbit(E0, h0)
-    p0 = [F0(x0...)'; F1(x0...)'; dI(x0...)'] \ [0, -x0[1], 0]
+    p0 = [F0(x0...)'; F1(x0...)'; ∇I(x0...)'] \ [0, -x0[1], 0]
     return [E0; p0; τ]
 end
 
