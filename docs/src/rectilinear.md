@@ -1,4 +1,4 @@
-# [Rectilinear orbits: an extra turn](@id rectilinear)
+# [Rectilinear orbits](@id rectilinear)
 
 A spacecraft moves on a half-line, attracted by a fixed centre and controlled by a bounded thrust. It has to change its energy in minimum time, and its trajectories go through collisions with the centre. This page computes, by indirect shooting with [OptimalControl.jl](https://control-toolbox.org/OptimalControl.jl) [^1], two extremals of this problem that join the same two levels of energy, one of which goes through one more collision, hence makes an extra turn between its first and its last collisions. Both are strict local minimisers with respect to their switching times, although one of them is about 45% slower than the other.
 
