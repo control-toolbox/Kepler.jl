@@ -66,6 +66,8 @@ makedocs(;
         devbranch="main",
         devurl="dev",
         sidebar_drawer=true,
+        # keep every release at a fixed address (v0.4.1), besides `stable` and `v0.4`
+        keep=:patch,
         deploy_decision=deploy_decision,
     ),
     pages=["Orbit transfer" => "index.md", "Rectilinear orbits" => "rectilinear.md"],

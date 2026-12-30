@@ -10,3 +10,4 @@ jobs:
     with:
       extend-identifiers: |
         Ser = "Ser"
+        Sur = "Sur"
